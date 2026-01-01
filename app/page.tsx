@@ -13,6 +13,7 @@ import { CircularProgress } from '@/components/ui/circular-progress';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { ContactForm } from '@/components/contact-form';
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
@@ -76,21 +77,6 @@ const pasosPedido = [
 ];
 
 export default function Home() {
-  const handleOrderSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const nombre = formData.get('nombre');
-    const email = formData.get('email');
-    const servicio = formData.get('servicio');
-    const mensaje = formData.get('mensaje');
-
-    const subject = encodeURIComponent(`Solicitud desde Top Docs España - ${servicio}`);
-    const body = encodeURIComponent(
-      `Nombre: ${nombre}\nEmail: ${email}\nServicio: ${servicio}\n\nMensaje:\n${mensaje}`
-    );
-
-    window.location.href = `mailto:contact@topdocs.es?subject=${subject}&body=${body}`;
-  };
 
   return (
     <main className="space-y-24 pb-24">
@@ -172,17 +158,17 @@ export default function Home() {
             {servicios.map((servicio) => (
               <motion.div key={servicio.titulo} variants={fadeInUp}>
                 <Card className="h-full border-zinc-200">
-                <CardHeader>
+                  <CardHeader>
                     <CardTitle>{servicio.titulo}</CardTitle>
-                </CardHeader>
-                <CardContent>
+                  </CardHeader>
+                  <CardContent>
                     <p className="text-sm text-zinc-700">{servicio.descripcion}</p>
-                </CardContent>
-              </Card>
-            </motion.div>
+                  </CardContent>
+                </Card>
+              </motion.div>
             ))}
           </motion.div>
-          
+
           {/* Driver's License Images Section */}
           <motion.div
             variants={staggerContainer}
@@ -339,7 +325,7 @@ export default function Home() {
         >
           <motion.div variants={fadeInUp} className="space-y-4 md:space-y-6">
             <p className="text-teal-600 font-semibold uppercase text-sm tracking-[0.3em]">
-              Top Docs España
+              Top Docz España
             </p>
             <h2 className="text-3xl md:text-4xl font-semibold text-zinc-900">
               Más de 25 años acompañando trámites nacionales
@@ -430,14 +416,14 @@ export default function Home() {
           <motion.div variants={fadeInUp} className="space-y-8">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
               {indicadores.map((indicador) => (
-              <CircularProgress
+                <CircularProgress
                   key={indicador.etiqueta}
                   value={indicador.valor}
-                max={1000}
-                suffix="+"
+                  max={1000}
+                  suffix="+"
                   label={indicador.etiqueta}
-                size={120}
-              />
+                  size={120}
+                />
               ))}
             </div>
             <div className="pt-4">
@@ -506,7 +492,7 @@ export default function Home() {
           variants={staggerContainer}
         >
           <motion.h2 variants={fadeInUp} className="text-2xl font-semibold">
-            Por qué elegir Top Docs España
+            Por qué elegir Top Docz España
           </motion.h2>
           <ul className="mt-4 space-y-2 text-zinc-900 text-sm md:text-base">
             <li>Asesoría 100% enfocada en requisitos españoles y europeos.</li>
@@ -670,15 +656,15 @@ export default function Home() {
               </p>
               <h2 className="text-3xl font-semibold">Realiza tu pedido desde España</h2>
               <p className="text-zinc-700">
-                Escríbenos a <a className="text-teal-600" href="mailto:contact@topdocs.es">contact@topdocs.es</a>{' '}
+                Escríbenos a <a className="text-teal-600" href="mailto:contacto@topdocz.es">contacto@topdocz.es</a>{' '}
                 o completa el formulario. Te responderemos en horario laboral español con el plan de
                 acción y las tasas oficiales.
               </p>
               <div className="space-y-4">
                 <div>
                   <p className="text-sm font-semibold text-zinc-900">Correo directo</p>
-                  <a className="text-teal-600" href="mailto:contact@topdocs.es">
-                    contact@topdocs.es
+                  <a className="text-teal-600" href="mailto:contacto@topdocz.es">
+                    contacto@topdocz.es
                   </a>
                 </div>
                 <div>
@@ -693,56 +679,8 @@ export default function Home() {
                   caso.
                 </p>
               </div>
-          </div>
-            <Card className="border-zinc-200 shadow-sm">
-              <CardHeader>
-                <CardTitle>Formulario de pedido</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <form className="space-y-6" onSubmit={handleOrderSubmit}>
-                  <div className="space-y-2">
-                    <Label htmlFor="nombre">Nombre y apellidos</Label>
-                    <Input id="nombre" name="nombre" placeholder="María García" required />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Correo electrónico</Label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      placeholder="maria@empresa.es"
-                      required
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="servicio">Servicio español que necesitas</Label>
-                    <Input
-                      id="servicio"
-                      name="servicio"
-                      placeholder="Renovación de DNI en Madrid"
-                      required
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="mensaje">Contexto adicional</Label>
-                    <Textarea
-                      id="mensaje"
-                      name="mensaje"
-                      rows={4}
-                      placeholder="Cuéntanos tu situación, plazos y provincia donde tramitarás."
-                      required
-                    />
-                  </div>
-                  <Button type="submit" className="w-full">
-                    Enviar pedido
-                  </Button>
-                  <p className="text-xs text-zinc-500">
-                    Al enviar aceptas que te contactemos desde contact@topdocs.es para continuar con
-                    el expediente en España.
-                  </p>
-                </form>
-              </CardContent>
-            </Card>
+            </div>
+            <ContactForm />
           </div>
         </section>
       </div>
